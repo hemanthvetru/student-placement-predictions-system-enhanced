@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Placement Prediction System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar" aria-label="Placement readiness navigation">
+        <div class="brand">
+          <div class="brand-mark">SP</div>
+          <div>
+            <strong>Placement Pulse</strong>
+            <span>Student readiness system</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a href="#profile" class="nav-item active">Profile</a>
+          <a href="#skills" class="nav-item">Skills</a>
+          <a href="#resume" class="nav-item">Resume</a>
+          <a href="#interview" class="nav-item">Interview</a>
+          <a href="#insights" class="nav-item">Insights</a>
+        </nav>
+
+        <div class="student-card">
+          <span class="avatar">HR</span>
+          <div>
+            <strong>Hemanth Reddy</strong>
+            <span>B.Tech CSE</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Student Placement Prediction System</p>
+            <h1>Measure placement readiness with clear, live feedback.</h1>
+            <p class="hero-copy">
+              Enter academic, skill, resume, and interview details to instantly view placement probability, weak areas,
+              and a focused preparation plan.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode">DM</button>
+            <button class="secondary-button" id="sampleButton" type="button">Load sample</button>
+            <button class="secondary-button" id="resetButton" type="button">Reset</button>
+          </div>
+        </header>
+
+        <section class="dashboard-grid">
+          <article class="result-panel" aria-live="polite">
+            <div class="score-ring" id="scoreRing">
+              <strong id="placementScore">0%</strong>
+              <span>placement chance</span>
+            </div>
+            <div class="result-copy">
+              <span class="status-pill" id="placementStatus">Ready to calculate</span>
+              <h2 id="placementHeadline">Complete the profile to see prediction.</h2>
+              <p id="placementSummary">
+                The score updates automatically as values change. No separate prediction button is needed.
+              </p>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <span>Resume score</span>
+            <strong id="resumeScoreMetric">0%</strong>
+            <div class="progress-track"><div class="progress-fill" id="resumeProgress"></div></div>
+          </article>
+
+          <article class="metric-card">
+            <span>Interview readiness</span>
+            <strong id="interviewMetric">0%</strong>
+            <div class="progress-track"><div class="progress-fill" id="interviewProgress"></div></div>
+          </article>
+
+          <article class="metric-card">
+            <span>Strongest factor</span>
+            <strong id="strongestFactor">-</strong>
+            <p id="strongestNote">Add values to identify your best area.</p>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <div class="form-stack">
+            <article class="panel" id="profile">
+              <div class="panel-header">
+                <div>
+                  <h2>Student Profile</h2>
+                  <p>Basic details used in the readiness report.</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Student name</span>
+                  <input id="studentName" type="text" value="Hemanth Reddy" />
+                </label>
+                <label class="field">
+                  <span>Target role</span>
+                  <select id="targetRole">
+                    <option>Software Developer</option>
+                    <option>Java Backend Intern</option>
+                    <option>Frontend Developer</option>
+                    <option>Data Analyst</option>
+                  </select>
+                </label>
+              </div>
+            </article>
+
+            <article class="panel" id="skills">
+              <div class="panel-header">
+                <div>
+                  <h2>Academic and Skill Inputs</h2>
+                  <p>Core placement factors with live scoring.</p>
+                </div>
+              </div>
+              <div class="slider-grid">
+                <label class="range-field">
+                  <span><b>CGPA</b><output id="cgpaValue">8.2</output></span>
+                  <input id="cgpa" type="range" min="0" max="10" value="8.2" step="0.1" />
+                </label>
+                <label class="range-field">
+                  <span><b>Coding skills</b><output id="codingValue">78</output></span>
+                  <input id="coding" type="range" min="0" max="100" value="78" />
+                </label>
+                <label class="range-field">
+                  <span><b>Communication</b><output id="communicationValue">72</output></span>
+                  <input id="communication" type="range" min="0" max="100" value="72" />
+                </label>
+                <label class="range-field">
+                  <span><b>Attendance</b><output id="attendanceValue">86%</output></span>
+                  <input id="attendance" type="range" min="0" max="100" value="86" />
+                </label>
+              </div>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Internship experience</span>
+                  <select id="internship">
+                    <option value="0">No internship</option>
+                    <option value="60">Virtual internship</option>
+                    <option value="85" selected>One internship</option>
+                    <option value="100">Two or more internships</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Certifications</span>
+                  <select id="certifications">
+                    <option value="40">None</option>
+                    <option value="70" selected>One or two</option>
+                    <option value="90">Three or more</option>
+                  </select>
+                </label>
+              </div>
+            </article>
+
+            <article class="panel" id="resume">
+              <div class="panel-header">
+                <div>
+                  <h2>Resume Score Analyzer</h2>
+                  <p>Select the sections present in the resume.</p>
+                </div>
+                <span class="mini-score" id="resumeMiniScore">0%</span>
+              </div>
+              <div class="check-grid">
+                <label><input type="checkbox" class="resume-check" value="15" checked /> Technical skills</label>
+                <label><input type="checkbox" class="resume-check" value="18" checked /> Projects with outcomes</label>
+                <label><input type="checkbox" class="resume-check" value="14" checked /> Internship details</label>
+                <label><input type="checkbox" class="resume-check" value="12" checked /> Certifications</label>
+                <label><input type="checkbox" class="resume-check" value="12" /> Achievements</label>
+                <label><input type="checkbox" class="resume-check" value="14" checked /> Clean formatting</label>
+                <label><input type="checkbox" class="resume-check" value="15" /> ATS keywords</label>
+              </div>
+            </article>
+
+            <article class="panel" id="interview">
+              <div class="panel-header">
+                <div>
+                  <h2>Interview Readiness</h2>
+                  <p>Estimate preparation for technical, HR, and confidence areas.</p>
+                </div>
+                <span class="mini-score" id="interviewMiniScore">0%</span>
+              </div>
+              <div class="slider-grid">
+                <label class="range-field">
+                  <span><b>Technical prep</b><output id="technicalPrepValue">76</output></span>
+                  <input id="technicalPrep" type="range" min="0" max="100" value="76" />
+                </label>
+                <label class="range-field">
+                  <span><b>HR prep</b><output id="hrPrepValue">68</output></span>
+                  <input id="hrPrep" type="range" min="0" max="100" value="68" />
+                </label>
+                <label class="range-field">
+                  <span><b>Mock interviews</b><output id="mockValue">64</output></span>
+                  <input id="mock" type="range" min="0" max="100" value="64" />
+                </label>
+                <label class="range-field">
+                  <span><b>Confidence</b><output id="confidenceValue">74</output></span>
+                  <input id="confidence" type="range" min="0" max="100" value="74" />
+                </label>
+              </div>
+            </article>
+          </div>
+
+          <aside class="insights" id="insights">
+            <article class="panel sticky-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Readiness Insights</h2>
+                  <p>Factor contribution and next best actions.</p>
+                </div>
+              </div>
+
+              <div class="factor-list" id="factorList"></div>
+
+              <div class="recommendation-box">
+                <h3>Personalized Recommendations</h3>
+                <ul id="recommendations"></ul>
+              </div>
+
+              <button class="primary-button full-width" id="downloadButton" type="button">Download summary</button>
+            </article>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
